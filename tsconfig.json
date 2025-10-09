@@ -23,6 +23,6 @@
       "./src/types"
     ]
   },
-  "include": ["src/**/*.ts", "src/modules/auth/auth.service.ts"],
+  "include": ["src/**/*.ts", "src/modules/auth/auth.service.ts", "test"],
   "exclude": ["node_modules"]
 }

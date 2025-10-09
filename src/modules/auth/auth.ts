@@ -3,7 +3,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { openAPI, organization } from 'better-auth/plugins';
 import { Env } from 'src/commons/config/envs.config.js';
 import { PrismaClient } from 'src/generated/prisma/index.js';
-import { getActiveOrganization, sendOrganizationInvitation } from './auth.service.js';
+import { getActiveOrganization, sendEmailVerification, sendOrganizationInvitation } from './auth.service.js';
 import { ac, admin, member, owner } from './permissions.js';
 
 const prisma = new PrismaClient();
@@ -31,6 +31,19 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
+    requireEmailVerification: true,
+  },
+  emailVerification: {
+    autoSignInAfterVerification: true,
+    sendOnSignUp: true,
+    sendOnSignIn: true,
+    sendVerificationEmail: async ({ user, url }) => {
+      await sendEmailVerification({
+        email: user.email,
+        username: user.name,
+        url: url,
+      });
+    },
   },
   trustedOrigins: trustedOrigin,
   plugins: [

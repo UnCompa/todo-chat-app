@@ -16,6 +16,7 @@ const projectsRotuer = Router();
 
 projectsRotuer.post('/add', [requireAuth, requireOrganization, requireOwner], newProject);
 projectsRotuer.get('/', [requireAuth, requireOrganization, requireMember], getProjects);
+projectsRotuer.get('/:organizationId', [requireAuth, requireOrganization, requireMember], getProjects);
 projectsRotuer.put('/:id', [requireAuth, requireOrganization, requireOwner], updateProject);
 projectsRotuer.get('/details/:id', [requireAuth, requireOrganization, requireMember], getProjectDetails);
 projectsRotuer.delete('/:id', [requireAuth, requireOrganization, requireOwner], catchErrors(deleteProject));

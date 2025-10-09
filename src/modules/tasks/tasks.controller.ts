@@ -84,6 +84,7 @@ export const updateTasks = async (req: Request, res: Response) => {
   }
   const data = paramsResult.data;
   const tasks = await TasksService.updateTask(data.id, bodyResult.data);
+  io.to(`project:${data.projectId}`).emit('task:update', tasks);
   res.status(200).json(new ResponseBuilder().setData(tasks));
 };
 
